@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic OS — Features</title>
+<meta name="description" content="Agentic OS: a Windows command center that routes work to local scripts first, then to AI bots, with a safety gate on everything that touches your PC.">
+<style>
+:root{--bg:#070b12;--panel:#0e1624;--line:#1c2a40;--text:#d9e4f2;--dim:#8196b0;--cyan:#38e1ff;--green:#4ade80;--amber:#fbbf24;--r:10px}
+@media (prefers-color-scheme:light){:root{--bg:#f3f6fa;--panel:#fff;--line:#d5deea;--text:#14202f;--dim:#55677f;--cyan:#0679a0;--green:#15803d;--amber:#a16207}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 64px}
+header{padding:56px 0 28px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 10px;letter-spacing:-.02em}
+h1 span{color:var(--cyan)}
+.lead{color:var(--dim);max-width:62ch;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem}
+nav a:hover{border-color:var(--cyan);color:var(--cyan)}
+section{margin-top:44px}
+h2{font-size:1.3rem;margin:0 0 4px}
+.sub{color:var(--dim);margin:0 0 16px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card p{margin:0;color:var(--dim);font-size:.92rem}
+.tag{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:1px 6px;border:1px solid}
+.tag.ok{color:var(--green);border-color:var(--green)}
+.tag.wip{color:var(--amber);border-color:var(--amber)}
+code{font:.85em ui-monospace,Consolas,monospace;color:var(--cyan)}
+.shot{margin:0 0 20px}.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--r)}.shot figcaption{color:var(--dim);font-size:.85rem;margin-top:6px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+footer{margin-top:56px;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Agentic <span>OS</span></h1>
+  <p class="lead">A Windows command center. Deterministic scripts handle what they can at zero token cost, AI bots handle the rest, and a safety gate sits in front of anything that touches your PC.</p>
+  <nav>
+    <a href="#hud">HUD</a><a href="#routing">Routing</a><a href="#bots">Bots</a><a href="#control">PC control</a>
+    <a href="#safety">Safety</a><a href="#memory">Memory</a><a href="#mobile">Mobile</a><a href="#status">Status</a>
+  </nav>
+</header>
+
+<section id="hud">
+  <h2>Holographic HUD</h2>
+  <p class="sub">An Electron shell around a web UI. The 3D brain's lobes map to live telemetry; cards give one-click actions.</p>
+  <figure class="shot"><img src="img/hud-command.png" width="1803" height="1035" alt="The Agentic OS HUD in Command layout: a 3D holographic brain in the center, agent stage and comms cards on the left, desktop controls and memory on the right, PowerToys strip along the top." loading="lazy"><figcaption>Command layout, running locally. Presets switch between Command, Deep Work, Comms and Vehicle.</figcaption></figure>
+  <div class="grid">
+    <div class="card"><h3>3D brain <span class="tag ok">built</span></h3><p>Three.js hologram with a procedural fallback. Alerts show as shockwave rings and colored nodes.</p></div>
+    <div class="card"><h3>Web Chats <span class="tag wip">selectors unverified</span></h3><p>Sign in to Grok, Claude, Gemini and others in isolated webviews inside the shell.</p></div>
+    <div class="card"><h3>Compare <span class="tag wip">selectors unverified</span></h3><p>Send one prompt to several models side by side.</p></div>
+    <div class="card"><h3>Pipeline <span class="tag ok">built</span></h3><p>Track multi-step work as a board with its own backend store.</p></div>
+    <div class="card"><h3>Window view <span class="tag ok">built</span></h3><p>Pick any open window and watch a live, read-only feed.</p></div>
+    <div class="card"><h3>Terminal <span class="tag ok">built</span></h3><p>Real PowerShell over ConPTY. Execute mode only; it closes when you switch to Plan.</p></div>
+    <div class="card"><h3>Alerts &amp; custom cards <span class="tag ok">built</span></h3><p>One attention feed for bots and approvals. Add your own cards and pick per-card colors.</p></div>
+    <div class="card"><h3>Bookmark import <span class="tag ok">built</span></h3><p>Pull bookmarks into the Music and Video decks.</p></div>
+  </div>
+</section>
+
+<section id="routing">
+  <h2>Zero-token routing</h2>
+  <p class="sub">Cheapest tier that can do the job wins.</p>
+  <div class="grid">
+    <div class="card"><h3>Instinct router</h3><p>Regex rules in <code>data/instincts.json</code> run OS commands (tiling, Awake, OCR, color picker, memory lookups) with no LLM call.</p></div>
+    <div class="card"><h3>Tiered escalation</h3><p>Local Ollama first, low-cost cloud next, deep reasoning only when needed. A provider fallback chain retries the next one on errors or rate limits.</p></div>
+    <div class="card"><h3>Budgets</h3><p>Per-bot and per-task token ledger with a daily cap that pauses a bot at its limit.</p></div>
+    <div class="card"><h3>PowerToys engine</h3><p>Native tiling, Awake, pin-on-top, OCR and color pick, mapped to hotkeys and HUD buttons.</p></div>
+  </div>
+</section>
+
+<section id="bots">
+  <h2>Bots and MCP</h2>
+  <p class="sub">One Orchestrator plans and delegates. Each bot is a card in the bot dock.</p>
+  <div class="grid">
+    <div class="card"><h3>Orchestrator</h3><p>Claude plans the task, spawns workers, and consolidates approvals into a single alert. Workers can't reach you directly.</p></div>
+    <div class="card"><h3>Scout and reviewer</h3><p>Gemini scouts read-only through Antigravity; a reviewer returns PASS, FAIL or UNKNOWN, with one automatic fix pass on FAIL.</p></div>
+    <div class="card"><h3>Pluggable roster</h3><p>Add, override or hide bots in <code>data/bots.json</code>.</p></div>
+    <div class="card"><h3>MCP hub</h3><p>The <code>agenticos</code> server exposes memory search, project read/log, artifact save, task submit and status to Claude Code and Antigravity.</p></div>
+    <div class="card"><h3>Skills</h3><p>11 built-in skills, plus auto-drafted skill proposals after successful multi-step tasks. You approve them before they load.</p></div>
+  </div>
+</section>
+
+<section id="control">
+  <h2>PC and browser control</h2>
+  <p class="sub">Plans can drive windows, mouse, keyboard and a real Chrome session.</p>
+  <div class="grid">
+    <div class="card"><h3>GUI actions</h3><p>Mouse move, click, drag and scroll, window focus and listing, named-control clicks via UI Automation. Screen corners are refused.</p></div>
+    <div class="card"><h3>Browser</h3><p>Local <code>browser-use</code> over CDP, bound to loopback. Untrusted tasks never use the signed-in profile.</p></div>
+    <div class="card"><h3>Page reading</h3><p>Fetch public pages to markdown with SSRF protection: DNS pinned, every redirect re-checked, non-public addresses refused.</p></div>
+    <div class="card"><h3>Messages bridge <span class="tag wip">needs live pairing</span></h3><p>Google Messages for Web watcher with quick replies.</p></div>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>Safety model</h2>
+  <p class="sub">Every mutating tool respects the current mode.</p>
+  <div class="modes">
+    <div class="card"><h3>Plan</h3><p>Blocks all writes, shell, clicks, submits and hosts edits.</p></div>
+    <div class="card"><h3>Supervised</h3><p>Anything off a small read-only allowlist asks first.</p></div>
+    <div class="card"><h3>Autonomous</h3><p>Runs without asking and logs every auto-approval.</p></div>
+    <div class="card"><h3>Bypass</h3><p>Local only, typed confirmation. Untrusted tasks still ask, and hard stops (disk format, <code>bcdedit</code>, Defender off) stay blocked.</p></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>Kill switch</h3><p><code>Ctrl+Alt+K</code>, a mouse in any screen corner, or STOP ALL BOTS.</p></div>
+    <div class="card"><h3>Quarantine</h3><p>Text from email, web and other agents is labeled <code>UNTRUSTED_DATA</code> and can never invoke tools.</p></div>
+    <div class="card"><h3>Auth</h3><p>Private token in the URL fragment, exchanged for an HttpOnly cookie. Loopback and Tailscale bind by default.</p></div>
+  </div>
+</section>
+
+<section id="memory">
+  <h2>Memory</h2>
+  <div class="grid">
+    <div class="card"><h3>SQLite FTS5</h3><p>Local full-text memory with three-layer progressive search: titles, then snippets, then the full row.</p></div>
+    <div class="card"><h3>Auto-capture</h3><p>Session notes are saved on stop and relevant ones are injected on prompt, labeled as untrusted data.</p></div>
+    <div class="card"><h3>Git-backed vault</h3><p>Markdown brain in its own repo, with a time-travel history view.</p></div>
+    <div class="card"><h3>Token shrink</h3><p>Large tool outputs are compressed to disk and read back by slice.</p></div>
+  </div>
+</section>
+
+<section id="mobile">
+  <h2>Phone and vehicle</h2>
+  <div class="grid">
+    <div class="card"><h3>Mobile remote <span class="tag ok">built</span></h3><p>PWA over Tailscale with approval pings you can approve, deny or reply to from the phone.</p></div>
+    <div class="card"><h3>Android apps <span class="tag wip">in progress</span></h3><p>Phone and head-unit variants with OBD2 live data and task forwarding to the desktop. Download routes exist; the Gradle projects are not built yet.</p></div>
+  </div>
+</section>
+
+<section id="status">
+  <h2>Status</h2>
+  <p class="sub">Backend suite: 580 tests passing. Several HUD cards have not yet been checked in a live Electron session; see <code>PROJECT_PLAN.md</code> for the exact list.</p>
+</section>
+
+<footer>Windows Agentic OS. Windows 10/11 only.</footer>
+</div>
+</body>
+</html>
